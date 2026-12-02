@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/pencil.png-a8e82ea935c4a24fb95a09cc039fc5f0.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

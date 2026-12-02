@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/bread.png-7e0719cce7b8fc25d9b88ed8754a55ea.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

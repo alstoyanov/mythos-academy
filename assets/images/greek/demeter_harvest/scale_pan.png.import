@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/scale_pan.png-606e4bf4ef967741a42b7f187624384
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

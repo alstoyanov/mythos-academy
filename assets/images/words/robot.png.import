@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/robot.png-264c76404d08293611f2ebab5a6ddda6.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

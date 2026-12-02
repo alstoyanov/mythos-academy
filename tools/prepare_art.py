@@ -29,6 +29,9 @@ KIND:
                      the bottom of their picture, whose heads must line up). GAPS "x,y;x,y" (source
                      pixels): white shut in by the figure that goes too, a point on each (between an
                      arm and the body; the whites of the eyes and the teeth stay). Transparent PNG.
+  seamless N         a texture that repeats without a seam (a wall's stones): resized to N x N, then
+                     blended with itself moved by half its size, so that what meets at its edges is
+                     what was next to each other in its middle. Saved as given.
   sheet SIZE NAMES   a sheet of many small pictures on a white background (TARGET is a folder): each
                      picture is found by the white space around it, cut out as for "cutout" and saved
                      as TARGET/<name>.png, SIZE x SIZE. NAMES: the names in reading order (the rows
@@ -57,9 +60,12 @@ MARGIN = 0.04  # room around a cut-out, as a share of the target size
 
 
 def save(img, target):
+    """Kept small, so the game stays small: JPG at quality 85; PNG with at most 256 colours (dithered;
+    no difference to see in these painted pictures, about a sixth of the size)."""
     if target.lower().endswith((".jpg", ".jpeg")):
-        img.convert("RGB").save(target, quality=90, optimize=True)
+        img.convert("RGB").save(target, quality=85, optimize=True, progressive=True)
     else:
+        img = img.convert("RGBA").quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
         img.save(target, optimize=True)
     print("%s  %dx%d" % (target, img.width, img.height))
 
@@ -238,6 +244,18 @@ def erase(img, boxes):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def seamless(img, n):
+    out = np.asarray(img.convert("RGB").resize((n, n), Image.LANCZOS), dtype=np.float32)
+    # 1 in the middle, 0 at the edges: across, the picture itself in the middle and the one moved by half
+    # at the edges (its edges join up; its own seam is in its middle, where it is not used); then the
+    # same down.
+    ramp = np.clip((1.0 - np.abs(np.linspace(-1.0, 1.0, n))) * 2.0, 0.0, 1.0)
+    for axis in (1, 0):
+        weight = (ramp[None, :, None] if axis == 1 else ramp[:, None, None])
+        out = out * weight + np.roll(out, n // 2, axis=axis) * (1.0 - weight)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def main():
     kind = sys.argv[1]
     if kind == "erase":
@@ -255,6 +273,8 @@ def main():
         save(cover(img.convert("RGB"), int(args[0]), int(args[1]), float(args[2]) if len(args) > 2 else 1.0), dst)
     elif kind == "squash":
         save(img.convert("RGB").resize((int(args[0]), int(args[1])), Image.LANCZOS), dst)
+    elif kind == "seamless":
+        save(seamless(img, int(args[0])), dst)
     elif kind == "medallion":
         save(medallion(img, int(args[0])), dst)
     elif kind == "figure":

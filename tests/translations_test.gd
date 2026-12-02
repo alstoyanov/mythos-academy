@@ -78,7 +78,7 @@ func _texts() -> Array[String]:
 	for key in ["MODE_NAMES", "INSTRUCTIONS", "PRAISE"]:
 		for line: String in words.get_script_constant_map()[key]:
 			_add(out, line)
-	for game in ["olive_harvest", "demeter_harvest", "aeolus_balloons", "hercules_leaps"]:
+	for game in ["olive_harvest", "demeter_harvest", "aeolus_balloons", "hercules_leaps", "minotaur_labyrinth"]:
 		var script: GDScript = load("res://scripts/games/%s.gd" % game)
 		for line: String in script.get_script_constant_map()["LEVEL_NAMES"]:
 			_add(out, line)
@@ -88,6 +88,13 @@ func _texts() -> Array[String]:
 			_add(out, line)
 	for m: Array in mosaic.get_script_constant_map()["MOSAICS"]:
 		_add(out, m[1])
+	var lyre: GDScript = load("res://scripts/games/amphion_lyre.gd")
+	for key in ["SIZE_NAMES", "SIZE_CAPTIONS", "SIGN_NAMES", "SHAPE_NAMES"]:
+		for line: String in lyre.get_script_constant_map()[key]:
+			_add(out, line)
+	for pair: Array in lyre.get_script_constant_map()["RULE_WORDS"]:
+		for line: String in pair:
+			_add(out, line)
 	var balloons: GDScript = load("res://scripts/games/aeolus_balloons.gd")
 	for line: String in balloons.get_script_constant_map()["GOAL_NAMES"]:
 		_add(out, line)

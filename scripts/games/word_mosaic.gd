@@ -63,7 +63,6 @@ var _menu: Control
 var _end_panel: PanelContainer
 var _options := {}  ## "size" / "down" / "letters" -> its buttons
 var _best: StarRow
-var _picked := {}  ## the look of a chosen option: state -> StyleBoxFlat
 var _playing := false
 var _round := 0  ## counts the games, so what waits for one is dropped when the next begins
 var _mosaic_index := -1
@@ -224,26 +223,9 @@ func _chosen(group: String) -> int:
 
 ## The chosen button of a row is gold with dark letters; the others are blue.
 func _mark(group: String) -> void:
-	if _picked.is_empty():
-		for state in ["normal", "hover", "pressed", "focus"]:
-			var box := (Ui.theme().get_stylebox(state, "Button") as StyleBoxFlat).duplicate() as StyleBoxFlat
-			box.bg_color = Ui.GOLD.lightened(0.15 if state == "hover" or state == "focus" else 0.0)
-			box.border_color = Color.WHITE if state == "focus" else Ui.INK.lightened(0.3)
-			_picked[state] = box
 	var buttons: Array = _options.get(group, [])
 	for i in buttons.size():
-		var b: Button = buttons[i]
-		var on := i == _chosen(group)
-		for state: String in _picked:
-			if on:
-				b.add_theme_stylebox_override(state, _picked[state])
-			else:
-				b.remove_theme_stylebox_override(state)
-		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			if on:
-				b.add_theme_color_override(c, Ui.INK)
-			else:
-				b.remove_theme_color_override(c)
+		Ui.set_chosen(buttons[i], i == _chosen(group))
 
 
 func _update_best() -> void:

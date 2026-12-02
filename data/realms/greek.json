@@ -23,7 +23,13 @@
          "scene": "res://scenes/games/aeolus_balloons.tscn"},
         {"id": "hercules_leaps", "title": "Hercules' Leaps", "skill": "Adding and taking away: finding the sign and the number",
          "blurb": "Choose + or − and a number to help Hercules leap across the chasm.", "status": "ready",
-         "scene": "res://scenes/games/hercules_leaps.tscn"}
+         "scene": "res://scenes/games/hercules_leaps.tscn"},
+        {"id": "minotaur_labyrinth", "title": "The Minotaur's Labyrinth", "skill": "The missing number: adding and taking away within 20",
+         "blurb": "Lead Theseus through the labyrinth to the lonely Minotaur: every door opens with the missing number.", "status": "ready",
+         "scene": "res://scenes/games/minotaur_labyrinth.tscn"},
+        {"id": "amphion_lyre", "title": "Amphion's Lyre", "skill": "Number pyramids: adding and taking away within 20",
+         "blurb": "Amphion's music lifts the stones: find each stone's number and build the towers of Thebes.", "status": "ready",
+         "scene": "res://scenes/games/amphion_lyre.tscn"}
       ]
     },
     {

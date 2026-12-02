@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/game_demeter_harvest.jpg-d623895ebbb8708b5313
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

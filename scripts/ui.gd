@@ -88,6 +88,29 @@ static func button(parent: Node, text: String, on_press: Callable, size: int = 3
 	return b
 
 
+static var _chosen_boxes := {}
+
+
+## Marks `b` as the chosen one of a row of choices (gold with dark letters), or not (the usual blue).
+static func set_chosen(b: Button, on: bool) -> void:
+	if _chosen_boxes.is_empty():
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var box := (theme().get_stylebox(state, "Button") as StyleBoxFlat).duplicate() as StyleBoxFlat
+			box.bg_color = GOLD.lightened(0.15 if state == "hover" or state == "focus" else 0.0)
+			box.border_color = Color.WHITE if state == "focus" else INK.lightened(0.3)
+			_chosen_boxes[state] = box
+	for state: String in _chosen_boxes:
+		if on:
+			b.add_theme_stylebox_override(state, _chosen_boxes[state])
+		else:
+			b.remove_theme_stylebox_override(state)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		if on:
+			b.add_theme_color_override(c, INK)
+		else:
+			b.remove_theme_color_override(c)
+
+
 ## The round "back" button in the top left corner of a screen.
 static func back_button(root: Control) -> Button:
 	var b := Button.new()

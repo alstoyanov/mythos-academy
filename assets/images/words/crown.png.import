@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/crown.png-d41cc7a56b8c7cedb4831ab2a4cad183.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/lamp.png-c85d3d9a086b6c2b6e6cbd2fc57e536a.cte
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

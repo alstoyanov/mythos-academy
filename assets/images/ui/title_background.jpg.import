@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/title_background.jpg-2bb893da8b967abed4d3decb
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

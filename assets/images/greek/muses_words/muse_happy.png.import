@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/muse_happy.png-4219bda5db5d91e8187dd2558af137
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

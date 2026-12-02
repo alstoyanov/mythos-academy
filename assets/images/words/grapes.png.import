@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/grapes.png-87096a7eb72386bf0063e03798e9dd3f.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/lion.png-416d5f01ec3e9b14e235b6c6cbce1f3b.cte
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/train.png-6f4a6682e06256a3e651c3af2bae0a53.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

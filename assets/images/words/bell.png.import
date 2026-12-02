@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/bell.png-f77ae6a8eaf9f79e3c27b6976f8c32be.cte
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

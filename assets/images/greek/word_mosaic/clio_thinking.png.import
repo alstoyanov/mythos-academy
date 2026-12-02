@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/clio_thinking.png-a933528a2b4441b8cb0dd648a43
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

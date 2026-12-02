@@ -316,6 +316,92 @@ func _ready() -> void:
 	await _shot("13_mosaic_opening_%s" % tag)
 	await _wait(2.4)
 	await _shot("13_mosaic_done_%s" % tag)
+	# The Minotaur's Labyrinth: the levels, the start, a door with a wrong number, a door opened, the
+	# Minotaur found, the stars
+	App.go("res://scenes/games/minotaur_labyrinth.tscn")
+	await _wait(0.6)
+	await _shot("14_labyrinth_levels_%s" % tag)
+	var maze := get_tree().current_scene
+	maze.call("_start", 3)
+	await _wait(0.5)
+	await _shot("14_labyrinth_start_%s" % tag)
+	var lab: LabyrinthRules = maze.get("_rules")
+	var lboard: LabyrinthBoard = maze.get("_board")
+	lboard.tapped.emit(lab.path[-1])
+	for k in 200:
+		if maze.get("_asking") >= 0:
+			break
+		await _wait(0.05)
+	var lpad: Array = maze.get("_pad")
+	var lright := LabyrinthRules.answer_of(lab.doors[0]["problem"])
+	(lpad[(lright + 3) % lpad.size()] as NumberTablet).pressed.emit()
+	await _wait(0.3)
+	await _shot("14_labyrinth_door_%s" % tag)
+	(lpad[lright] as NumberTablet).pressed.emit()
+	await _wait(1.5)
+	await _shot("14_labyrinth_opened_%s" % tag)
+	for i in lab.doors.size():
+		if lab.doors[i]["on_path"]:
+			lab.answer(i, LabyrinthRules.answer_of(lab.doors[i]["problem"]))
+	await _wait(0.6)
+	maze.call("_close_question")
+	lboard.tapped.emit(lab.minotaur)
+	for k in 400:
+		if lab.reached:
+			break
+		await _wait(0.05)
+	await _wait(0.5)
+	await _shot("14_labyrinth_found_%s" % tag)
+	await _wait(2.6)
+	await _shot("14_labyrinth_done_%s" % tag)
+	# Amphion's Lyre: the levels, a tower, a stone chosen with a wrong number and the hint, stones found,
+	# a tower built, the end
+	App.go("res://scenes/games/amphion_lyre.tscn")
+	await _wait(0.6)
+	var lyre := get_tree().current_scene
+	lyre.call("_choose_option", "size", 2)
+	lyre.call("_choose_option", "sign", 1)
+	lyre.call("_choose_option", "shape", 1)
+	await _wait(0.2)
+	await _shot("15_lyre_choices_%s" % tag)
+	lyre.call("_start")
+	await _wait(0.8)
+	await _shot("15_lyre_tower_%s" % tag)
+	var prules: PyramidRules = lyre.get("_rules")
+	var ptower: PyramidTower = lyre.get("_tower")
+	var ppad: Array = lyre.get("_pad")
+	var pick := func() -> PyramidStone:
+		for st: PyramidStone in ptower.stones:
+			if not st.known and prules.is_ready(st.r, st.i):
+				return st
+		return null
+	var first_stone: PyramidStone = pick.call()
+	first_stone.pressed.emit()
+	(ppad[first_stone.value % 20] as NumberTablet).pressed.emit()
+	(ppad[(first_stone.value + 1) % 20] as NumberTablet).pressed.emit()
+	await _wait(0.3)
+	await _shot("15_lyre_hint_%s" % tag)
+	(ppad[first_stone.value - 1] as NumberTablet).pressed.emit()
+	await _wait(0.2)
+	await _shot("15_lyre_flying_%s" % tag)
+	await _wait(0.5)
+	for k in 2:
+		var st: PyramidStone = pick.call()
+		st.pressed.emit()
+		(ppad[st.value - 1] as NumberTablet).pressed.emit()
+		await _wait(0.7)
+	await _shot("15_lyre_found_%s" % tag)
+	while not prules.tower_done():
+		var st: PyramidStone = pick.call()
+		st.pressed.emit()
+		(ppad[st.value - 1] as NumberTablet).pressed.emit()
+		await _wait(0.7)
+	await _wait(2.4)
+	await _shot("15_lyre_built_%s" % tag)
+	prules.towers_done = PyramidRules.TOWERS
+	lyre.call("_level_done")
+	await _wait(0.4)
+	await _shot("15_lyre_done_%s" % tag)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://screenshot_progress.cfg"))
 	get_tree().quit()
 

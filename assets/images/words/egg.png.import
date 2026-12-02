@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/egg.png-dbf8e095e0a5c4b3af87b7e69102a0a2.ctex
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

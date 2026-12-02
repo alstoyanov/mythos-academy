@@ -40,6 +40,13 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
 
+[importer_defaults]
+
+texture={
+"compress/lossy_quality": 0.7,
+"compress/mode": 1
+}
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true

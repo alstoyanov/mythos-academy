@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/hercules_idle.png-23519d7ab8f778d9ef78a06f7db
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

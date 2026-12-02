@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/tomato.png-b446dc4a1664dac9333be1a7263f7d90.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

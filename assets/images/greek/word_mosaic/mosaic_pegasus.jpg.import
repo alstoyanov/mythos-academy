@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/mosaic_pegasus.jpg-d4d7e2489d0ff43f7b7781d2de
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/zeus_idle.png-6b2d411e8f25215b84d4ee9edc67694
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

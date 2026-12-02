@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/world_map.jpg-a0a6cfeab9efa56474242de38ac4d18
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

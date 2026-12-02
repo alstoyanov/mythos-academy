@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/scale_beam.png-e5de8aba44310219f46b202d545cbd
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

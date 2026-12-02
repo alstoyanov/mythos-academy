@@ -322,6 +322,130 @@ number; across a chasm is a cliff with another. Scripts: `scripts/games/leap_rul
   taken away.
 - **Test:** `tests/leaps_test.tscn`.
 
+### 5.2d The Minotaur's Labyrinth — Arithmetic, the Agora of Numbers (built)
+
+*Deep in the labyrinth of Daedalus on Crete lives the Minotaur — not a monster at all, but a gentle young
+bull who is very lonely. Ariadne gives Theseus the end of her red thread: help him find the way to the
+Minotaur. The doors of the labyrinth only open for the missing number!*
+
+- **Skill:** the missing number in adding and taking away, wherever it is (3 + ? = 7, ? − 4 = 5,
+  6 + 2 = ?), within 10, then within 20 (Common Core 1.OA.6, 1.OA.8); and finding a way through a maze
+  (planning, going back from a dead end).
+- **The labyrinth** fills the screen, seen from above, with a strip at the left for the back button and
+  Ariadne. It is made new each game: a "perfect" maze (from any cell to any other there is exactly one
+  way), so one way only leads from the entrance on the left edge to the round chamber in the middle
+  (3 × 3 cells, with one door), and every other turning is a dead end. Of several mazes made, the one
+  with the longest way is kept, among those with enough dead ends (one for every 8 cells, at least 4).
+- **Doors:** stone doors stand in some passages: some on the way to the chamber, spread along it (never
+  in the first passage; the last is the chamber's door), and some at the mouths of wrong turnings, so
+  a door does not give the way away. Each has its own problem; no two doors of a labyrinth have the same.
+- **Walking:** tap a cell and Theseus walks there by the one way, up to the first door still shut on it;
+  swipe (or press an arrow key) and he walks that way and on along the corridor, round its bends, to
+  the next turning, dead end, door or the chamber. Ariadne's red thread runs from her hand in at the
+  entrance and along the one way to him: when he goes back, it rolls back up. Cells he has been to keep
+  a little footprint. At a dead end the first time: "A dead end! Follow the thread back."
+- **A door:** when he stands at a shut door, its problem comes up over the half of the screen he is not
+  in, on clay tablets with a glowing "?", and under it every number from 0 to the level's highest (0–10,
+  or 0–20 in two rows): the child taps (or Enters) the missing one. The problem is read aloud ("Which
+  number is missing? 3 plus how many equals 7?"). Walking away (a tap elsewhere) puts the problem away;
+  it is still there, as it was left, when he comes back.
+  - **Right:** the "?" fills in, the equation is read with praise ("Great! 3 + 4 = 7"), Ariadne is
+    happy; the door opens with sparkles and he walks on where he was sent (or one step through).
+  - **Wrong:** nothing shuts and nothing is taken away. The tablet wobbles and is put aside (dimmed) for
+    this door, Ariadne thinks and says why: what the number makes ("3 + 5 = 8. We need 7."), or, for a
+    missing result or a number that would take away more than there is, "8 is too big. Try a smaller
+    number." After two wrong numbers at a door its answer glows.
+- **The Minotaur:** when Theseus walks into the chamber, the Minotaur jumps for joy, Theseus and Ariadne
+  are happy, confetti, a fanfare: "You found the Minotaur! Now he has a friend." Then the stars.
+- **Levels** (all open, each with its best stars):
+
+  | Level | Labyrinth | Doors on the way + on wrong turnings | Problems |
+  |---|---|---|---|
+  | 1 Adding up to 10 | 9 × 5 | 3 + 1 | a + b = c, c ≤ 10 |
+  | 2 Adding and taking away up to 10 | 11 × 6 | 4 + 2 | + and −, numbers to 10 |
+  | 3 Up to 20 | 12 × 7 | 5 + 2 | + and −, to 20, a single digit added or taken away |
+  | 4 The great labyrinth, up to 20 | 14 × 8 | 6 + 2 | as level 3 |
+
+  Every number of a problem is at least 1; any of the three can be the missing one.
+- **Stars:** for the doors opened at the first try, of all the doors opened: 80% or more → 3 stars, half
+  or more → 2, else 1 — never none. Wrong turnings cost nothing. "Theseus found the Minotaur!", "New
+  best!", Play again / Next level / Choose a level. No timer.
+- **Sounds:** the sounds of §9.4a: a whoosh when a problem comes up, a soft knock for a wrong number, the
+  sparkle burst for the right one, a coin as the door opens, a fanfare.
+- **Built:** `scenes/games/minotaur_labyrinth.tscn` (`scripts/games/minotaur_labyrinth.gd`; the maze, the
+  doors and the problems in `labyrinth_rules.gd`, the labyrinth drawn in `labyrinth_board.gd`, Theseus,
+  the Minotaur and Ariadne in `story_figure.gd`). Its pictures (`assets/images/greek/minotaur_labyrinth/`)
+  are part I of the prompts (`assets/prompts/I_MINOTAUR_LABYRINTH.md`), all in the game but the happy
+  Minotaur (a pose without its picture shows another of the same character's); each has a drawn
+  stand-in. The wall is one texture repeated along every wall (`tools/prepare_art.py seamless` makes it
+  join up). Test: `tests/labyrinth_test.tscn`.
+
+### 5.2e Amphion's Lyre — Arithmetic, the Agora of Numbers (built)
+
+*Amphion, the son of Zeus, builds the walls of Thebes with music: when he plays his lyre, the stones
+rise by themselves and set themselves in place. But each stone only comes when someone calls its
+number!*
+
+- **Skill:** number pyramids, as in the Grade 1 textbook: every stone is made from the two it stands
+  on (or, upside down, hangs from). In an adding tower it is their sum: adding (2 + 3 = ?) and the
+  missing addend (9 = 4 + ?). In a taking-away tower it is the left one minus the right one: subtracting
+  (9 − 4 = ?) and the missing numbers (9 − ? = 5, ? − 4 = 5). Within 10, then 20 (Common Core 1.OA.4,
+  1.OA.6, 1.OA.8); and choosing where to start: a stone can be found only next to numbers already known.
+- **The tower:** rows of stones, one stone in the row of the result and one more in each row away from
+  it, each stone between the two it is made from; a "+" (or "−") between the stones of a row and a little
+  arrow from each stone to the ones it helps make, as in the textbook. A standing tower has its result
+  at the top, an upside-down one at the bottom (its wide row on top, the arrows down). The tower stands on a
+  parchment panel, as the number tablets do, so the painted background never hides its empty stones
+  or its signs. Taking away is
+  always the left stone minus the right one, so every stone has one answer. Some stones are there
+  (given); the others are glowing outlines with a "?". Every number is at least 1 and at most the
+  choice's highest (the biggest at least six tenths of it; in a taking-away tower the biggest is in the
+  wide row). The stones given are chosen so that every stone can be found one at a time, and at least
+  one the other way round (never just the wide row given).
+- **Playing:** Amphion first says how the stones are made ("Each stone is the left stone under it minus
+  the right one. Tap an empty stone, then its number!"), and again whenever the next tower is of
+  another kind. Tap an empty stone (it turns gold, "Which number goes here?"), then its number among the
+  tablets along the bottom (1 to 10, or 1 to 20 in two rows). A number tapped first: "First tap an
+  empty stone." A stone that cannot be found yet (not the two it is made from known, nor the one it
+  helps make with the one beside it) only wobbles: "Not this one yet. Start with a stone next to numbers you
+  know!", and the stones that can be found now glow. That is not a mistake.
+  - **Right:** a stone flies from the tablet into its place, the lyre plays its note (nearer the result,
+    higher notes; a pentatonic scale, so any order sounds well), sparkles and little notes, Amphion is
+    happy and says the sum or difference it completes ("Great! 4 + 5 = 9", "Great! 9 − 4 = 5").
+  - **Wrong:** nothing is taken away. The tablet wobbles and is put aside for this stone, Amphion thinks
+    and says why: with the two it is made from known, "8 is too small. Try a bigger number. Add the two
+    stones under it." (or "above it", or "Take the right stone away from the left one."); else what the
+    number makes with the stone beside it, "3 + 5 = 8. We need 9." (taking away more than there is: too
+    big or too small).
+    After two wrong numbers at a stone its answer glows.
+- **A tower built:** the tower plays its tune, stone by stone from the wide row on, "The tower is
+  built!", a little tower turns gold along the top right; then the next tower. Five towers make a game:
+  "The walls of Thebes are finished!".
+- **Choices** (before playing, for a parent or teacher; each combination keeps its own best stars):
+
+  | Tower | Rows | Highest | Stones given |
+  |---|---|---|---|
+  | Small, up to 10 | 3 | 10 | 3 of 6 |
+  | Small, up to 20 | 3 | 20 | 3 of 6 |
+  | Tall, up to 20 | 4 | 20 | 5 of 10 |
+  | Tall, fewer numbers | 4 | 20 | 4 of 10 (the fewest that still tell every stone) |
+
+  **Sign:** + Adding, − Taking away, or + and − (the towers take turns). **Shape:** Standing, Upside
+  down, or Both (every third tower upside down). The best stars are kept under
+  `PyramidRules.key_of(size, sign, shape)`, so adding, standing keeps the old levels' 1–4.
+
+- **Stars:** for the stones found at the first try, of all the stones found: 80% or more → 3 stars,
+  half or more → 2, else 1 — never none. "New best!", Play again / Change game. No timer.
+- **Sounds:** the lyre's notes are made by the game, not files: a plucked string (Karplus-Strong
+  synthesis) on a pentatonic scale from middle C (`Sound.pluck`, `Sound.string_note`). Besides: a pop
+  for a stone chosen, a soft knock for a wrong number or a stone not ready, a whoosh as a stone flies,
+  a coin for a tower, a fanfare.
+- **Built:** `scenes/games/amphion_lyre.tscn` (`scripts/games/amphion_lyre.gd`; the towers in
+  `pyramid_rules.gd`, drawn in `pyramid_tower.gd` with a `pyramid_stone.gd` for each stone; Amphion is a
+  `story_figure.gd`). Its pictures (`assets/images/greek/amphion_lyre/`) are part J of the prompts
+  (`assets/prompts/J_AMPHION_LYRE.md`), all in the game; each has a drawn stand-in. Test:
+  `tests/pyramid_test.tscn`.
+
 ### 5.3 Temple Builder — Geometry, the Temple Builders of Olympia
 
 *The builders of Olympia are raising a temple for Zeus. Find the stone that fits each gap.*
@@ -645,6 +769,20 @@ Settings and saved.
   each readable in one place only, nothing rude), the lines selected (forwards and backwards, part of a
   word, wrong, the hint, the stars), then the screen (the choices, the cards out of the basket, a drag
   and two taps, the hint, the mosaic opening, its stars kept).
+- `tests/labyrinth_test.tscn` (headless): The Minotaur's Labyrinth's mazes on every level over many seeds
+  (the entrance and the chamber, one way only between any two cells, one way into the chamber, a long
+  way, dead ends enough, the doors on the way and at wrong turnings), the problems (true, in range, only
+  adding on level 1, any number missing, no two alike), the answers (a wrong one opens nothing, the hint,
+  the stars), then the screen (walking to a dead end, stopping at a door, wrong numbers put aside, going
+  away and back, the right one opening the door, a swipe, finding the Minotaur and the stars kept).
+- `tests/pyramid_test.tscn` (headless): Amphion's Lyre's towers for every size, sign and shape over many
+  games (each stone made from the two next to it, the numbers in range, both kinds when mixed, the stones
+  given, every stone found one at a time and one at least the other way round, a stone not ready yet,
+  wrong numbers and the hint, the stars, the keys), the lyre's note (it rings and fades, at the right
+  pitch), then the screen (the choices, an upside-down taking-away tower drawn upside down and told
+  how, a stone not ready, a number before a stone, wrong numbers, the right one flying in with its
+  difference, a tower's tune and the next tower, the end and its stars kept for its choice, play again,
+  back to the choices, a mixed game changing sign).
 - `tests/thunderbolt_test.tscn` (headless): Zeus' Thunderbolts' rules over many rounds (2–4 different
   numbers in range, the goal switching every 3 rounds, nothing taken away, the hint after two wrong
   picks), then the screen (wrong taps, the hint, a right tap, new clouds).
